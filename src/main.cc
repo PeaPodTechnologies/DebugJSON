@@ -8,7 +8,7 @@
 using namespace DebugJson;
 
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(460800);
   while(!Serial);
   DEBUG_JSON("Hello, World!");
   delay(2000);
