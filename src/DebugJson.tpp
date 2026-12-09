@@ -97,7 +97,10 @@ template <DebugJson::msgtype_t T, char D> void DebugJson::DebugPrint<T, D>::json
   JsonDocument json;
   json["type"] = DebugJson::parseType(this->type);
   json["timestamp"] = millis();
-  json["data"] = obj;
+  for (JsonPair kv : obj) {
+    if(strcmp(kv.key().c_str(), "type") == 0 || strcmp(kv.key().c_str(), "timestamp") == 0) continue;
+    json[kv.key()] = kv.value();
+  }
   DebugJson::jsonPrintln(json, this->out);
 }
 
@@ -105,7 +108,10 @@ template <DebugJson::msgtype_t T, char D> void DebugJson::DebugPrint<T, D>::json
   JsonDocument json;
   json["type"] = DebugJson::parseType(this->type);
   json["timestamp"] = millis();
-  json["data"] = obj;
+  for (JsonPair kv : obj) {
+    if(strcmp(kv.key().c_str(), "type") == 0 || strcmp(kv.key().c_str(), "timestamp") == 0) continue;
+    json[kv.key()] = kv.value();
+  }
   json["msg"] = str;
   DebugJson::jsonPrintln(json, this->out);
 }
