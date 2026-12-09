@@ -13,11 +13,14 @@ Think of each message as a self-instruction from a machine with two halves, the 
 
 Based on MQTT and ROS, the schema is designed to be as simple as possible while still being able to represent a wide variety of messages. The schema is a JSON object with a `msg` field, and a `type` field that is used to determine the message's purpose.
 
-```typescript
+```ts
 {
-  "msg": string, // Or '\0' for heartbeat
+  "msg"?: string, // Any UTF-8 string message
+  "timestamp": number, // Time since program start in milliseconds
 } & 
-({
+(
+{"type": "error"} | {"type": "fatal"} |
+{
   "type": "revision", // Indicates that the microcontroller is waiting to recieve instructions from the host computer
   "data": number, // The version of the schema that the microcontroller is using
 } | {
@@ -26,22 +29,23 @@ Based on MQTT and ROS, the schema is designed to be as simple as possible while 
 } | {
   "type": "telemetry",  // User-friendly representation of the microcontroller's peripheral state (sensor)
   "data": {
-    [key: string]: number,  // Lookup by Class ID; value units are class-specific
+    [key: string]: number | boolean,  // Lookup by Class ID; value units are class-specific
   },
 } | {
   "type": "command", // Direct instruction to the microcontroller's peripheral state (actuator)
-  "data": {
-    [key: string]: number, // Lookup by Class ID; boolean (0 | !0) for on/off, number for PWM
+  "data": { // I2CIP-specific command structure
+    fqa: number,
+    g?: boolean,
+    a?: number | boolean,
+    s?: number | boolean,
+    b?: number | boolean,
   },
 } | {
   "type": "config", // User-friendly instruction to the microcontroller's internal state (configuration)
   "data": {
-    [key: string]: any, // Lookup & type-inference done by microcontroller software
+    [key: string]: number | boolean, // Lookup & type-inference done by microcontroller software
   },
 } | {
   "type": "heartbeat", // No data, just a message to indicate that the microcontroller is still alive
 })
 ```
-
-## Labelling
-
