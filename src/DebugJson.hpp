@@ -130,8 +130,8 @@ namespace DebugJson {
       // int read() { return out.read(); } // Leave as-is
       // int peek() { return out.peek(); } // Leave as-is
       
-      void jsonPrintln(JsonObject& json);
-      void jsonPrintln(JsonObject& json, String& str);
+      void jsonPrintln(const JsonObject& json);
+      void jsonPrintln(const JsonObject& json, String& str);
   };
 
   // Appends to ["msg"] and prints on newline
