@@ -93,5 +93,22 @@ template <DebugJson::msgtype_t T, char D> size_t DebugJson::DebugPrint<T, D>::wr
   }
 }
 
+template <DebugJson::msgtype_t T, char D> void DebugJson::DebugPrint<T, D>::jsonPrintln(JsonObject& obj) {
+  JsonDocument json;
+  json["type"] = DebugJson::parseType(this->type);
+  json["timestamp"] = millis();
+  json["data"] = obj;
+  DebugJson::jsonPrintln(json, this->out);
+}
+
+template <DebugJson::msgtype_t T, char D> void DebugJson::DebugPrint<T, D>::jsonPrintln(JsonObject& obj, String& str) {
+  JsonDocument json;
+  json["type"] = DebugJson::parseType(this->type);
+  json["timestamp"] = millis();
+  json["data"] = obj;
+  json["msg"] = str;
+  DebugJson::jsonPrintln(json, this->out);
+}
+
 #endif
 #endif
